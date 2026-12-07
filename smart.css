@@ -146,3 +146,5 @@
 .wish-pagination .wish-page.is-active{background:linear-gradient(135deg,#a82ac4,#7520a0);border-color:#8c27ad;color:#fff;box-shadow:0 5px 14px #8524a333}
 .wish-pagination .wish-page:focus-visible{outline:3px solid #d7a6e8;outline-offset:2px}
 @media(max-width:620px){.wish-pagination{gap:6px;padding:18px 2px 12px}.wish-pagination .wish-page{min-width:38px;height:40px;padding:0 9px;border-radius:10px;font-size:14px}}
+
+.wish-pagination .wish-page-dots{min-width:22px;text-align:center;color:#76527f;font-weight:800;align-self:center}
