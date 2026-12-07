@@ -1,5 +1,5 @@
-const CACHE='shubhlink-shell-v4';
-const SHELL=['./','./index.html','./categories.html','./wishes.html','./search.html','./favorites.html','./ai.html','./icon.svg','./site.css','./unified.css','./data.js','./reference-home.js','./daily-loader.js'];
+const CACHE='shubhlink-shell-v5';
+const SHELL=['./','./index.html','./categories.html','./wishes.html','./search.html','./favorites.html','./ai.html','./icon.svg','./site.css','./unified.css','./data.js','./reference-home.js','./daily-loader.js','./category-page.js?v=8','./smart.css?v=2'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
   await Promise.allSettled(SHELL.map(url=>cache.add(url)));
