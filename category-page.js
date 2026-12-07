@@ -121,12 +121,23 @@ function render(){
   const nav=document.createElement("nav");nav.className="wish-pagination";nav.setAttribute("aria-label","મેસેજ પેજ");
   const addPage=(page,text,isCurrent=false)=>{
    const button=document.createElement("button");button.type="button";button.className="wish-page"+(isCurrent?" is-active":"");
-   button.textContent=text;button.setAttribute("aria-label","પેજ "+page);
+   button.textContent=text;button.setAttribute("aria-label",text==="‹"?"પહેલાનું પેજ":text==="›"?"આગળનું પેજ":"પેજ "+page);
    if(isCurrent)button.setAttribute("aria-current","page");
    button.onclick=()=>{currentPage=page;render();list.scrollIntoView({behavior:"smooth",block:"start"});};
    nav.append(button);
   };
-  for(let page=1;page<=totalPages;page++)addPage(page,String(page),page===currentPage);
+  const dots=()=>{const span=document.createElement("span");span.className="wish-page-dots";span.textContent="…";nav.append(span);};
+  if(currentPage>1)addPage(currentPage-1,"‹");
+  const pages=new Set([1,totalPages]);
+  for(let p=Math.max(1,currentPage-2);p<=Math.min(totalPages,currentPage+2);p++)pages.add(p);
+  const ordered=[...pages].sort((a,b)=>a-b);
+  let previous=0;
+  for(const page of ordered){
+   if(previous&&page-previous>1)dots();
+   addPage(page,String(page),page===currentPage);
+   previous=page;
+  }
+  if(currentPage<totalPages)addPage(currentPage+1,"›");
   list.append(nav);
  }
  if(!rows.length){
