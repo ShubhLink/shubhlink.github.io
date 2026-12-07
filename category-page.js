@@ -175,7 +175,7 @@ async function loadCategories(){
  }catch(_err){}
 }
 function changeCategory(){
- visibleCount=30;
+ currentPage=1;
  currentCat=catSel.value;currentLang=langSel.value;
  render();
  hydrate(currentCat,currentLang);
