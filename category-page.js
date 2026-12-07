@@ -129,13 +129,13 @@ function render(){
    nav.append(button);
   };
   const dots=()=>{const span=document.createElement("span");span.className="wish-page-dots";span.textContent="…";span.setAttribute("aria-hidden","true");nav.append(span);};
-  addPage(currentPage-1,"‹ પાછળ",false,currentPage===1);
+  addPage(currentPage+1,"આગળ ›",false,currentPage===totalPages);
   let first=currentPage<=4?1:currentPage-2;
   first=Math.min(first,Math.max(1,totalPages-3));
   const last=Math.min(totalPages,first+3);
   for(let page=first;page<=last;page++)addPage(page,String(page),page===currentPage);
   if(last<totalPages){dots();addPage(totalPages,String(totalPages),currentPage===totalPages);}
-  addPage(currentPage+1,"આગળ ›",false,currentPage===totalPages);
+  addPage(currentPage-1,"‹ પાછળ",false,currentPage===1);
   list.append(nav);
  }
  if(!rows.length){
