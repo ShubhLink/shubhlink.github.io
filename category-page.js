@@ -26,7 +26,8 @@ let currentCat=categories.some(c=>c.id===requestedCat)?requestedCat:"morning";
 let savedLanguage="gu";try{savedLanguage=localStorage.getItem("shubhlink-language")||"gu"}catch(_e){}
 let currentLang=languages.includes(params.get("l"))?params.get("l"):(languages.includes(savedLanguage)?savedLanguage:"gu");
 let fetchSequence=0;
-let visibleCount=30;
+const pageSize=30;
+let currentPage=1;
 function addCategory(c){
  if(!c||c.id==="afternoon"||c.id==="festival"||categories.some(item=>item.id===c.id))return;
  categories.push(c);
@@ -108,12 +109,26 @@ function render(){
   if(rows[0].body===previous){const swapIndex=rows.findIndex(x=>x.body!==previous);if(swapIndex>0)[rows[0],rows[swapIndex]]=[rows[swapIndex],rows[0]];}
   try{sessionStorage.setItem(storageKey,rows[0].body)}catch(_e){}
  }
+ const totalPages=Math.ceil(rows.length/pageSize);
+ if(currentPage>totalPages)currentPage=Math.max(1,totalPages);
+ const start=(currentPage-1)*pageSize;
  const frag=document.createDocumentFragment();
- for(const row of rows.slice(0,visibleCount))frag.append(messageCard(row,c,l));
+ for(const row of rows.slice(start,start+pageSize))frag.append(messageCard(row,c,l));
  list.replaceChildren(frag);
- if(rows.length>visibleCount){const more=document.createElement("button");more.type="button";more.className="refresh-wishes";more.textContent="વધુ મેસેજ જુઓ ("+(rows.length-visibleCount)+" બાકી)";more.onclick=()=>{visibleCount+=30;render()};list.append(more);}
  const meta=$("resultMeta");
- if(meta)meta.textContent=rows.length+" મેસેજ";
+ if(meta){meta.textContent="";meta.hidden=true;}
+ if(totalPages>1){
+  const nav=document.createElement("nav");nav.className="wish-pagination";nav.setAttribute("aria-label","મેસેજ પેજ");
+  const addPage=(page,text,isCurrent=false)=>{
+   const button=document.createElement("button");button.type="button";button.className="wish-page"+(isCurrent?" is-active":"");
+   button.textContent=text;button.setAttribute("aria-label","પેજ "+page);
+   if(isCurrent)button.setAttribute("aria-current","page");
+   button.onclick=()=>{currentPage=page;render();list.scrollIntoView({behavior:"smooth",block:"start"});};
+   nav.append(button);
+  };
+  for(let page=1;page<=totalPages;page++)addPage(page,String(page),page===currentPage);
+  list.append(nav);
+ }
  if(!rows.length){
   const empty=document.createElement("p");empty.className="empty";
   empty.textContent="આ વિષયનો મેસેજ મળ્યો નથી.";
@@ -166,7 +181,7 @@ function changeCategory(){
  hydrate(currentCat,currentLang);
 }
 catSel.onchange=changeCategory;langSel.onchange=()=>{try{localStorage.setItem("shubhlink-language",langSel.value)}catch(_e){}changeCategory()};
-search.oninput=()=>render();
+search.oninput=()=>{currentPage=1;render()};
 render(); // Critical: static messages are visible before any fetch finishes.
 hydrate(currentCat,currentLang);
 loadCategories();
